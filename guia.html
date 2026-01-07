@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía Rápida - Proyecto en Cascada</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 {
+            color: #667eea;
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #764ba2;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 28px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #667eea;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 22px;
+        }
+        p {
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+        .phase-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .phase-card h4 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .metric {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 10px;
+            margin: 5px;
+            font-weight: bold;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .tip-box {
+            background: #d1ecf1;
+            border-left: 5px solid #17a2b8;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .success-box {
+            background: #d4edda;
+            border-left: 5px solid #28a745;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .play-button {
+            display: block;
+            width: 300px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 24px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        .play-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background: #667eea;
+            color: white;
+        }
+        .emoji {
+            font-size: 48px;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🎮</div>
+        <h1>Proyecto en Cascada</h1>
+        <p style="text-align: center; font-size: 18px; color: #666; margin-bottom: 30px;">
+            Línea de Producción - Juego Educativo Interactivo
+        </p>
+
+        <div class="success-box">
+            <strong>✅ Instalación Completa</strong><br>
+            El juego está listo para usar. Solo necesitas un navegador web moderno.
+        </div>
+
+        <h2>🎯 ¿Qué es este juego?</h2>
+        <p>
+            Una simulación interactiva donde experimentas de primera mano la <strong>Metodología en Cascada</strong>,
+            uno de los modelos más tradicionales de desarrollo de software. A diferencia de leer sobre el tema,
+            aquí <strong>vivirás</strong> las consecuencias de cada decisión.
+        </p>
+
+        <h2>🚀 Cómo Empezar</h2>
+        <ol>
+            <li><strong>Opción 1 (Más fácil):</strong> Doble clic en <code>index.html</code></li>
+            <li><strong>Opción 2 (Recomendado):</strong> Ejecuta <code>iniciar.bat</code> y abre <code>http://localhost:8000</code></li>
+            <li>Lee las instrucciones de bienvenida</li>
+            <li>¡Comienza tu proyecto!</li>
+        </ol>
+
+        <h2>🎮 Las 5 Fases del Juego</h2>
+
+        <div class="phase-card">
+            <h4>📋 Fase 1: Requisitos</h4>
+            <p>Analiza las necesidades del cliente. <strong>Atención:</strong> Los errores aquí son baratos ahora,
+            pero carísimos si se detectan tarde.</p>
+            <div class="metric">💰 $5K - $20K</div>
+            <div class="metric">⏱ 15 - 45 días</div>
+        </div>
+
+        <div class="phase-card">
+            <h4>📐 Fase 2: Diseño</h4>
+            <p>Diseña la arquitectura técnica. Una mala decisión estructural afectará toda la implementación.</p>
+            <div class="metric">💰 $5K - $15K</div>
+            <div class="metric">⏱ 10 - 35 días</div>
+        </div>
+
+        <div class="phase-card">
+            <h4>💻 Fase 3: Implementación</h4>
+            <p>Desarrolla el código. La velocidad vs. calidad es tu gran dilema aquí.</p>
+            <div class="metric">💰 $20K - $45K</div>
+            <div class="metric">⏱ 40 - 85 días</div>
+        </div>
+
+        <div class="phase-card">
+            <h4>🧪 Fase 4: Pruebas</h4>
+            <p><strong>¡MOMENTO CRÍTICO!</strong> Aquí se descubren los errores de fases anteriores.
+            Corregirlos ahora cuesta 5x más.</p>
+            <div class="metric">💰 $10K - $25K</div>
+            <div class="metric">⏱ 15 - 35 días</div>
+        </div>
+
+        <div class="phase-card">
+            <h4>📦 Fase 5: Entrega</h4>
+            <p>Despliegue final. Los errores no corregidos afectan directamente al cliente.</p>
+            <div class="metric">💰 $5K - $10K</div>
+            <div class="metric">⏱ 7 - 14 días</div>
+        </div>
+
+        <h2>📊 Métricas que Debes Monitorear</h2>
+        <table>
+            <tr>
+                <th>Métrica</th>
+                <th>Objetivo</th>
+                <th>Impacto</th>
+            </tr>
+            <tr>
+                <td>⏱ Tiempo</td>
+                <td>≤ 180 días</td>
+                <td>Cliente impaciente si tardas mucho</td>
+            </tr>
+            <tr>
+                <td>💰 Costo</td>
+                <td>≤ $200,000</td>
+                <td>Sobrepresupuesto = proyecto fallido</td>
+            </tr>
+            <tr>
+                <td>⭐ Calidad</td>
+                <td>≥ 80%</td>
+                <td>Software con bugs = cliente insatisfecho</td>
+            </tr>
+            <tr>
+                <td>😊 Satisfacción</td>
+                <td>≥ 80%</td>
+                <td>Cliente feliz = proyecto exitoso</td>
+            </tr>
+            <tr>
+                <td>📄 Documentación</td>
+                <td>≥ 70%</td>
+                <td>Facilita mantenimiento futuro</td>
+            </tr>
+        </table>
+
+        <h2>💡 Estrategias Ganadoras</h2>
+
+        <div class="tip-box">
+            <strong>✅ Consejo #1: Invierte en Requisitos</strong><br>
+            Un análisis exhaustivo al principio previene crisis costosas después. Vale la pena el tiempo extra.
+        </div>
+
+        <div class="tip-box">
+            <strong>✅ Consejo #2: Valida con el Cliente</strong><br>
+            Asegúrate de entender exactamente lo que quiere. Un malentendido temprano = desastre tardío.
+        </div>
+
+        <div class="tip-box">
+            <strong>✅ Consejo #3: No Escatimes en Pruebas</strong><br>
+            Las pruebas completas cuestan más, pero detectar errores tarde cuesta MUCHO más.
+        </div>
+
+        <div class="tip-box">
+            <strong>✅ Consejo #4: Documenta Todo</strong><br>
+            En cascada, cada fase depende de la anterior. La documentación es tu red de seguridad.
+        </div>
+
+        <h2>⚠️ Errores Comunes</h2>
+
+        <div class="warning-box">
+            <strong>❌ Error Fatal #1: Análisis Superficial</strong><br>
+            Parece ahorra tiempo/dinero, pero genera errores críticos que explotan en pruebas.
+            <br><strong>Costo real:</strong> $50K+ en retrabajo
+        </div>
+
+        <div class="warning-box">
+            <strong>❌ Error Fatal #2: No Validar con Cliente</strong><br>
+            Asumir que entendiste todo sin confirmar = construir el producto equivocado.
+            <br><strong>Consecuencia:</strong> Cliente insatisfecho, proyecto rechazado
+        </div>
+
+        <div class="warning-box">
+            <strong>❌ Error Fatal #3: Desarrollo Rápido sin Calidad</strong><br>
+            Programar rápido genera deuda técnica que paga con intereses en pruebas.
+            <br><strong>Resultado:</strong> 20+ bugs críticos
+        </div>
+
+        <div class="warning-box">
+            <strong>❌ Error Fatal #4: Pruebas Superficiales</strong><br>
+            No detectar errores en pruebas = entregarlos al cliente en producción.
+            <br><strong>Impacto:</strong> -30% satisfacción del cliente
+        </div>
+
+        <h2>🏆 Resultados Posibles</h2>
+
+        <h3>✅ Proyecto Exitoso (80-100 puntos)</h3>
+        <ul>
+            <li>Dentro de presupuesto y tiempo</li>
+            <li>Alta calidad y documentación</li>
+            <li>Cliente satisfecho</li>
+            <li><strong>Lección:</strong> Con planificación adecuada, Cascada funciona</li>
+        </ul>
+
+        <h3>⚠️ Aceptado con Reservas (60-79 puntos)</h3>
+        <ul>
+            <li>Ligero sobrepresupuesto o retraso</li>
+            <li>Algunos errores menores</li>
+            <li>Cliente aceptó pero con dudas</li>
+            <li><strong>Lección:</strong> Cascada requiere disciplina total</li>
+        </ul>
+
+        <h3>❌ Proyecto Fallido (<60 puntos)</h3>
+        <ul>
+            <li>Gran sobrepresupuesto o retraso severo</li>
+            <li>Múltiples errores sin corregir</li>
+            <li>Cliente rechaza el producto</li>
+            <li><strong>Lección:</strong> Los errores tempranos cuestan TODO</li>
+        </ul>
+
+        <h2>🎓 Lecciones Pedagógicas</h2>
+
+        <p>Al terminar el juego, recibirás un análisis educativo personalizado que muestra:</p>
+        <ul>
+            <li>📅 <strong>Línea de tiempo</strong> con cada decisión tomada</li>
+            <li>🔍 <strong>Origen de errores</strong> y dónde nacieron vs. dónde se detectaron</li>
+            <li>💸 <strong>Costo real</strong> de cada error según fase de detección</li>
+            <li>💡 <strong>Lección clave</strong> adaptada a tu desempeño</li>
+        </ul>
+
+        <div class="success-box">
+            <strong>🧠 Objetivo Cognitivo Alcanzado</strong><br>
+            Este juego va más allá de la memorización. Alcanzarás niveles de:
+            <ul style="margin-top: 10px;">
+                <li>✔ <strong>Comprensión:</strong> Entiendes cómo funciona Cascada</li>
+                <li>✔ <strong>Aplicación:</strong> Tomas decisiones estratégicas</li>
+                <li>✔ <strong>Análisis:</strong> Identificas causas de problemas</li>
+                <li>✔ <strong>Evaluación:</strong> Juzgas cuándo usar/no usar Cascada</li>
+            </ul>
+        </div>
+
+        <h2>🔄 Comparación: Cascada vs. Ágil</h2>
+
+        <p>Después de jugar, entenderás por qué existe el debate Cascada vs. Ágil:</p>
+
+        <table>
+            <tr>
+                <th>Aspecto</th>
+                <th>Cascada (Este Juego)</th>
+                <th>Ágil (Contraste)</th>
+            </tr>
+            <tr>
+                <td>Fases</td>
+                <td>🔒 Secuenciales y bloqueadas</td>
+                <td>🔄 Iteraciones flexibles</td>
+            </tr>
+            <tr>
+                <td>Cambios</td>
+                <td>❌ Muy costosos</td>
+                <td>✅ Bienvenidos</td>
+            </tr>
+            <tr>
+                <td>Errores</td>
+                <td>⚠️ Se detectan tarde</td>
+                <td>✅ Se corrigen rápido</td>
+            </tr>
+            <tr>
+                <td>Documentación</td>
+                <td>📄 Exhaustiva y crítica</td>
+                <td>💬 Mínima necesaria</td>
+            </tr>
+            <tr>
+                <td>Cliente</td>
+                <td>👀 Ve producto al final</td>
+                <td>🤝 Participa continuamente</td>
+            </tr>
+            <tr>
+                <td>Mejor para</td>
+                <td>✅ Requisitos estables</td>
+                <td>✅ Requisitos cambiantes</td>
+            </tr>
+        </table>
+
+        <h2>🎨 Elementos Visuales del Juego</h2>
+        <ul>
+            <li>🏭 <strong>Cinta transportadora animada</strong> - Simboliza el flujo irreversible</li>
+            <li>🏢 <strong>5 estaciones con colores únicos</strong> - Una por cada fase</li>
+            <li>📦 <strong>Producto visual</strong> - Cambia según decisiones (etiquetas de error, grietas, chispas)</li>
+            <li>🔒 <strong>Sellos de fase cerrada</strong> - No puedes retroceder</li>
+            <li>🚨 <strong>Indicadores de estado</strong> - Verde (OK), Amarillo (Advertencia), Rojo (Error)</li>
+        </ul>
+
+        <h2>🎯 Desafío Adicional</h2>
+
+        <div class="tip-box">
+            <strong>🏆 ¿Puedes lograr un proyecto perfecto?</strong><br>
+            Intenta conseguir:
+            <ul style="margin-top: 10px;">
+                <li>✓ Puntuación 95+</li>
+                <li>✓ Cero errores sin corregir</li>
+                <li>✓ Bajo presupuesto</li>
+                <li>✓ Antes del tiempo objetivo</li>
+                <li>✓ Documentación 100%</li>
+            </ul>
+            Pista: Invierte en validación y no te apresures.
+        </div>
+
+        <a href="index.html" class="play-button">🚀 ¡JUGAR AHORA!</a>
+
+        <h2>📞 Soporte y Preguntas</h2>
+        <p>
+            Si tienes dudas o encuentras problemas:
+        </p>
+        <ul>
+            <li>Revisa el archivo <code>README.md</code> para información técnica completa</li>
+            <li>Abre la consola del navegador (F12) para ver mensajes de depuración</li>
+            <li>Asegúrate de tener JavaScript habilitado</li>
+            <li>Usa un navegador moderno (Chrome, Firefox, Edge actualizado)</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 50px; padding-top: 30px; border-top: 2px solid #ddd; color: #666;">
+            <p>
+                <strong>Proyecto en Cascada - Línea de Producción</strong><br>
+                Herramienta educativa interactiva para la enseñanza de metodologías de desarrollo de software<br>
+                <small>Desarrollado con ❤️ para estudiantes y educadores</small>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
+

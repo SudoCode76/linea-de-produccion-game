@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proyecto en Cascada - Línea de Producción</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.70.0/dist/phaser.min.js"></script>
+</head>
+<body>
+    <div id="hud">
+        <div class="hud-item">
+            <span class="icon">⏱</span>
+            <span class="label">Tiempo:</span>
+            <span id="tiempo" class="value">0 días</span>
+        </div>
+        <div class="hud-item">
+            <span class="icon">💰</span>
+            <span class="label">Costo:</span>
+            <span id="costo" class="value">$0</span>
+        </div>
+        <div class="hud-item">
+            <span class="icon">⭐</span>
+            <span class="label">Calidad:</span>
+            <span id="calidad" class="value">100%</span>
+        </div>
+        <div class="hud-item">
+            <span class="icon">😊</span>
+            <span class="label">Cliente:</span>
+            <span id="satisfaccion" class="value">100%</span>
+        </div>
+        <div class="hud-item">
+            <span class="icon">📄</span>
+            <span class="label">Documentación:</span>
+            <span id="documentacion" class="value">0%</span>
+        </div>
+    </div>
+
+    <div id="game-container"></div>
+
+    <!-- Panel de decisiones -->
+    <div id="decision-panel" class="hidden">
+        <div class="panel-content">
+            <h2 id="panel-title">Fase: Requisitos</h2>
+            <p id="panel-description">Analiza los requisitos del cliente</p>
+
+            <div id="decision-options"></div>
+
+            <div class="panel-actions">
+                <button id="btn-confirm" class="btn btn-primary">Confirmar y Avanzar</button>
+                <button id="btn-info" class="btn btn-secondary">Ver Información</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de resultados final -->
+    <div id="result-panel" class="hidden">
+        <div class="panel-content result-content">
+            <h2 id="result-title">Proyecto Completado</h2>
+            <div id="result-icon" class="result-icon">✅</div>
+            <div id="result-summary"></div>
+            <div id="result-timeline"></div>
+            <div id="result-lessons"></div>
+            <div class="panel-actions">
+                <button id="btn-restart" class="btn btn-primary">Jugar de Nuevo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel de información -->
+    <div id="info-panel" class="hidden">
+        <div class="panel-content info-content">
+            <h2>📚 Sobre la Metodología en Cascada</h2>
+            <p>El modelo en cascada es una metodología de desarrollo secuencial donde cada fase debe completarse antes de iniciar la siguiente.</p>
+            <h3>Características:</h3>
+            <ul>
+                <li>✅ Secuencia rígida y predecible</li>
+                <li>✅ Documentación exhaustiva</li>
+                <li>✅ Fases bien definidas</li>
+                <li>⚠️ Difícil hacer cambios tardíos</li>
+                <li>⚠️ Errores tempranos = alto costo</li>
+            </ul>
+            <button id="btn-close-info" class="btn btn-secondary">Cerrar</button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/gameState.js"></script>
+    <script src="js/phases.js"></script>
+    <script src="js/uiController.js"></script>
+    <script src="js/scenes/GameScene.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
+
