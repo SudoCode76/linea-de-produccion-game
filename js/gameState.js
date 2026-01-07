@@ -146,18 +146,24 @@ class GameState {
     calculateFinalScore() {
         let score = 100;
 
-        // Penalizaciones
+        // Penalizaciones por costos y tiempo
         const budgetOverrun = Math.max(0, this.totalCost - this.budget);
         const timeOverrun = Math.max(0, this.totalTime - this.targetTime);
 
-        score -= (budgetOverrun / this.budget) * 30;
-        score -= (timeOverrun / this.targetTime) * 20;
-        score -= (100 - this.quality) * 0.3;
-        score -= (100 - this.clientSatisfaction) * 0.2;
+        score -= (budgetOverrun / this.budget) * 30; // Hasta -30 puntos
+        score -= (timeOverrun / this.targetTime) * 25; // Hasta -25 puntos
 
-        // Bonificaciones
-        if (this.documentation >= 80) score += 10;
-        if (this.errors.filter(e => !e.fixed).length === 0) score += 15;
+        // Penalizaciones por calidad y satisfacción (MÁS ESTRICTAS)
+        score -= (100 - this.quality) * 0.5; // Hasta -50 puntos si calidad = 0
+        score -= (100 - this.clientSatisfaction) * 0.35; // Hasta -35 puntos si satisfacción = 0
+
+        // Bonificaciones (limitadas y condicionales)
+        if (this.documentation >= 90 && this.quality >= 80) {
+            score += 5; // Solo si también hay buena calidad
+        }
+        if (this.errors.filter(e => !e.fixed).length === 0 && this.quality >= 70) {
+            score += 5; // Solo si la calidad es aceptable
+        }
 
         return Math.max(0, Math.round(score));
     }
@@ -169,11 +175,12 @@ class GameState {
         let resultText = '';
         let resultIcon = '❌';
 
-        if (score >= 80) {
+        // Criterios MÁS ESTRICTOS
+        if (score >= 85 && this.quality >= 80 && this.clientSatisfaction >= 80) {
             result = 'success';
             resultText = '¡Proyecto Exitoso!';
             resultIcon = '✅';
-        } else if (score >= 60) {
+        } else if (score >= 70 && this.quality >= 60 && this.clientSatisfaction >= 70) {
             result = 'acceptable';
             resultText = 'Proyecto Aceptado con Reservas';
             resultIcon = '⚠️';
