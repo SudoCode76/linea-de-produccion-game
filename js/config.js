@@ -88,15 +88,16 @@ const CONFIG = {
         HIGH_QUALITY: 15
     },
 
-    // Canvas
+    // Canvas - Configuración vertical para móviles
     GAME: {
-        WIDTH: 1400,
-        HEIGHT: 600,
+        WIDTH: 800,
+        HEIGHT: 1400,
         BACKGROUND_COLOR: 0x1e3c72
     },
 
-    // Posiciones de las estaciones
-    STATION_SPACING: 280,
-    STATION_START_X: 150
+    // Posiciones de las estaciones (vertical)
+    STATION_SPACING_VERTICAL: 280,
+    STATION_START_Y: 150,
+    STATION_CENTER_X: 400
 };
 

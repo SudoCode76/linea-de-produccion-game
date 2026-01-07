@@ -49,70 +49,55 @@ body {
 
 #game-container {
     margin-top: 80px;
-    overflow-x: auto;
-    overflow-y: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
     display: flex;
-    justify-content: flex-start;
+    flex-direction: column;
+    align-items: center;
     width: 100%;
-    padding: 10px;
-    -webkit-overflow-scrolling: touch; /* Smooth scrolling en móviles */
+    min-height: calc(100vh - 85px);
+    padding: 10px 5px;
+    -webkit-overflow-scrolling: touch;
     position: relative;
 }
 
 #game-container::before {
-    content: '← Desliza para ver todas las fases →';
-    position: absolute;
-    top: 5px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0, 212, 255, 0.9);
+    content: '↓ Desliza hacia abajo ↓';
+    position: sticky;
+    top: 0;
+    background: rgba(0, 212, 255, 0.95);
     color: white;
-    padding: 5px 15px;
-    border-radius: 15px;
-    font-size: 12px;
+    padding: 6px 15px;
+    border-radius: 12px;
+    font-size: 11px;
     font-weight: bold;
     z-index: 10;
     display: none;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.6; }
+    text-align: center;
+    margin-bottom: 8px;
+    box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
 }
 
 #game-container canvas {
     display: block;
     margin: 0 auto;
-    width: 1400px;
-    height: 600px;
+    width: 100% !important;
+    max-width: 1400px;
+    height: auto !important;
 }
 
 @media (max-width: 1440px) {
     #game-container canvas {
-        width: 1200px;
-        height: 600px;
+        max-width: 1200px;
     }
 }
 
 @media (max-width: 1200px) {
     #game-container canvas {
-        width: 1000px;
-        height: 500px;
+        max-width: 1000px;
     }
 }
 
-@media (max-width: 768px) {
-    #game-container::before {
-        display: block;
-    }
-
-    #game-container canvas {
-        width: 1400px;
-        height: 600px;
-        min-width: 1400px;
-    }
-}
 
 /* Paneles de decisión */
 #decision-panel, #result-panel, #info-panel {
@@ -468,17 +453,15 @@ body {
 }
 
 /* Responsive - Mobile */
+/* Responsive - Tablet y Mobile */
 @media (max-width: 768px) {
     #hud {
-        flex-wrap: wrap;
-        padding: 10px;
-        gap: 5px;
+        padding: 5px 3px;
+        gap: 3px;
     }
 
     .hud-item {
-        font-size: 12px;
-        gap: 5px;
-        flex: 1 1 45%;
+        gap: 2px;
     }
 
     .hud-item .icon {
@@ -486,16 +469,26 @@ body {
     }
 
     .hud-item .label {
-        font-size: 11px;
+        font-size: 8px;
     }
 
     .hud-item .value {
-        font-size: 14px;
+        font-size: 11px;
     }
 
     #game-container {
-        margin-top: 120px;
+        margin-top: 60px;
         padding: 5px;
+        min-height: calc(100vh - 65px);
+    }
+
+    #game-container::before {
+        display: block;
+    }
+
+    #game-container canvas {
+        max-width: 95% !important;
+        width: 95% !important;
     }
 
     .panel-content {
@@ -574,17 +567,48 @@ body {
 
 @media (max-width: 480px) {
     #hud {
-        padding: 8px 5px;
+        padding: 4px 2px;
+        gap: 2px;
+        flex-wrap: nowrap;
     }
 
     .hud-item {
-        flex: 1 1 100%;
-        justify-content: space-between;
-        padding: 5px;
+        gap: 1px;
+        min-width: 0;
+        flex: 1;
+        padding: 2px;
+    }
+
+    .hud-item .icon {
+        font-size: 16px;
+    }
+
+    .hud-item .label {
+        display: none !important;
+    }
+
+    .hud-item .value {
+        font-size: 10px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     #game-container {
-        margin-top: 140px;
+        margin-top: 45px;
+        padding: 5px;
+        min-height: calc(100vh - 50px);
+    }
+
+    #game-container::before {
+        display: block;
+        font-size: 10px;
+        padding: 5px 10px;
+    }
+
+    #game-container canvas {
+        max-width: 100% !important;
+        width: 100% !important;
     }
 
     .panel-content h2 {
@@ -616,4 +640,34 @@ body {
         font-size: 14px;
     }
 }
+
+/* Móviles muy pequeños */
+@media (max-width: 380px) {
+    #hud {
+        padding: 3px 1px;
+        gap: 1px;
+    }
+
+    .hud-item {
+        padding: 1px;
+    }
+
+    .hud-item .icon {
+        font-size: 14px;
+    }
+
+    .hud-item .value {
+        font-size: 9px;
+    }
+
+    #game-container {
+        margin-top: 40px;
+        min-height: calc(100vh - 45px);
+    }
+
+    #game-container canvas {
+        max-width: 100% !important;
+    }
+}
+
 

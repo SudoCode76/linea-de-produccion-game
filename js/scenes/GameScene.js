@@ -38,32 +38,32 @@ class GameScene extends Phaser.Scene {
     }
 
     createConveyorBelt() {
-        const beltY = 350;
-        const beltWidth = CONFIG.GAME.WIDTH - 100;
+        const beltX = CONFIG.STATION_CENTER_X;
+        const beltHeight = CONFIG.GAME.HEIGHT - 100;
 
-        // Base de la cinta
+        // Base de la cinta vertical
         const belt = this.add.graphics();
         belt.fillStyle(0x2c3e50, 1);
-        belt.fillRect(50, beltY - 20, beltWidth, 40);
+        belt.fillRect(beltX - 20, 50, 40, beltHeight);
 
-        // Líneas de movimiento
+        // Líneas de movimiento vertical
         for (let i = 0; i < 20; i++) {
             const line = this.add.graphics();
             line.lineStyle(2, 0x34495e);
-            const x = 50 + (i * beltWidth / 20);
-            line.lineTo(30, 0);
+            const y = 50 + (i * beltHeight / 20);
+            line.lineTo(0, 30);
             line.strokePath();
-            line.setPosition(x, beltY - 10);
+            line.setPosition(beltX - 10, y);
 
-            // Animación de líneas moviéndose
+            // Animación de líneas moviéndose hacia abajo
             this.tweens.add({
                 targets: line,
-                x: x + 70,
+                y: y + 70,
                 duration: 2000,
                 repeat: -1,
                 ease: 'Linear',
                 onRepeat: () => {
-                    line.x = x;
+                    line.y = y;
                 }
             });
         }
@@ -73,8 +73,8 @@ class GameScene extends Phaser.Scene {
         const phases = Object.values(CONFIG.PHASES);
 
         phases.forEach((phase, index) => {
-            const x = CONFIG.STATION_START_X + (index * CONFIG.STATION_SPACING);
-            const y = 250;
+            const x = CONFIG.STATION_CENTER_X;
+            const y = CONFIG.STATION_START_Y + (index * CONFIG.STATION_SPACING_VERTICAL);
 
             const station = this.createStation(x, y, phase, index);
             this.stations.push(station);
@@ -127,8 +127,8 @@ class GameScene extends Phaser.Scene {
     }
 
     createProduct() {
-        // El producto es una caja/paquete que avanza por la línea
-        this.product = this.add.container(CONFIG.STATION_START_X, 350);
+        // El producto es una caja/paquete que avanza por la línea vertical
+        this.product = this.add.container(CONFIG.STATION_CENTER_X, CONFIG.STATION_START_Y);
 
         // Caja base
         const box = this.add.graphics();
@@ -275,16 +275,16 @@ class GameScene extends Phaser.Scene {
         // Completar estación actual
         this.completeStation(this.currentStationIndex);
 
-        // Mover producto a siguiente estación
+        // Mover producto a siguiente estación (verticalmente)
         this.currentStationIndex++;
 
         if (this.currentStationIndex < this.stations.length) {
-            const targetX = CONFIG.STATION_START_X + (this.currentStationIndex * CONFIG.STATION_SPACING);
+            const targetY = CONFIG.STATION_START_Y + (this.currentStationIndex * CONFIG.STATION_SPACING_VERTICAL);
 
-            // Animación de movimiento
+            // Animación de movimiento vertical
             this.tweens.add({
                 targets: this.product,
-                x: targetX,
+                y: targetY,
                 duration: 1500,
                 ease: 'Power2',
                 onComplete: () => {
@@ -296,10 +296,10 @@ class GameScene extends Phaser.Scene {
             // Activar siguiente estación con anticipación
             this.activateStation(this.currentStationIndex);
         } else {
-            // Juego terminado - mover fuera de pantalla
+            // Juego terminado - mover fuera de pantalla (abajo)
             this.tweens.add({
                 targets: this.product,
-                x: CONFIG.GAME.WIDTH + 100,
+                y: CONFIG.GAME.HEIGHT + 100,
                 duration: 2000,
                 ease: 'Power2'
             });
