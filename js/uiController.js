@@ -26,6 +26,10 @@ class UIController {
         document.getElementById('btn-restart').addEventListener('click', () => {
             this.restartGame();
         });
+
+        document.getElementById('btn-whatsapp').addEventListener('click', () => {
+            this.sendScoreToWhatsApp();
+        });
     }
 
     updateHUD() {
@@ -278,7 +282,9 @@ class UIController {
             } else {
                 // Ignorar - afecta satisfacción
                 gameState.clientSatisfaction += CONFIG.SATISFACTION_IMPACT.BUGS_IN_PRODUCTION * errors.length;
+                gameState.clientSatisfaction = Math.max(0, Math.min(100, gameState.clientSatisfaction));
                 gameState.quality -= 15 * errors.length;
+                gameState.quality = Math.max(0, Math.min(100, gameState.quality));
             }
 
             this.selectedErrorFix = null;
@@ -313,7 +319,7 @@ class UIController {
 
     showResults() {
         const result = gameState.getFinalResult();
-        const lesson = gameState.getEducationalLesson();
+        const analysis = gameState.getDecisionAnalysis();
 
         document.getElementById('result-title').textContent = result.resultText;
         document.getElementById('result-icon').textContent = result.resultIcon;
@@ -328,56 +334,129 @@ class UIController {
             </div>
             <div class="summary-item">
                 <span class="summary-label">Costo Total:</span>
-                <span class="summary-value">$${result.metrics.cost.toLocaleString()} / $${result.metrics.budget.toLocaleString()}</span>
+                <span class="summary-value" style="color: ${result.metrics.cost > result.metrics.budget ? '#ff6b6b' : '#51cf66'}">$${result.metrics.cost.toLocaleString()} / $${result.metrics.budget.toLocaleString()}</span>
             </div>
             <div class="summary-item">
                 <span class="summary-label">Tiempo Total:</span>
-                <span class="summary-value">${result.metrics.time} días / ${result.metrics.targetTime} días</span>
+                <span class="summary-value" style="color: ${result.metrics.time > result.metrics.targetTime ? '#ff6b6b' : '#51cf66'}">${result.metrics.time} días / ${result.metrics.targetTime} días</span>
             </div>
             <div class="summary-item">
                 <span class="summary-label">Calidad Final:</span>
-                <span class="summary-value">${Math.round(result.metrics.quality)}%</span>
+                <span class="summary-value" style="color: ${result.metrics.quality < 70 ? '#ff6b6b' : result.metrics.quality < 85 ? '#ffd700' : '#51cf66'}">${Math.round(result.metrics.quality)}%</span>
             </div>
             <div class="summary-item">
                 <span class="summary-label">Satisfacción del Cliente:</span>
-                <span class="summary-value">${Math.round(result.metrics.satisfaction)}%</span>
-            </div>
-            <div class="summary-item">
-                <span class="summary-label">Documentación:</span>
-                <span class="summary-value">${Math.round(result.metrics.documentation)}%</span>
+                <span class="summary-value" style="color: ${result.metrics.satisfaction < 70 ? '#ff6b6b' : result.metrics.satisfaction < 85 ? '#ffd700' : '#51cf66'}">${Math.round(result.metrics.satisfaction)}%</span>
             </div>
         `;
 
-        // Timeline
+        // Análisis de errores
         const timeline = document.getElementById('result-timeline');
-        timeline.innerHTML = '<h3 style="color: #00d4ff; margin-bottom: 15px;">📅 Línea de Tiempo</h3>';
+        timeline.innerHTML = '<h3 style="color: #00d4ff; margin-bottom: 15px;">❌ En qué te equivocaste</h3>';
 
-        result.decisions.forEach(decision => {
-            const item = document.createElement('div');
-            item.className = 'timeline-item';
+        if (analysis.mistakes.length === 0) {
+            timeline.innerHTML += '<p style="color: #51cf66; font-size: 16px; padding: 15px;">✅ ¡Felicidades! Tomaste todas las decisiones correctas.</p>';
+        } else {
+            analysis.mistakes.forEach(mistake => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item timeline-error';
+                item.innerHTML = `
+                    <div class="timeline-phase">📍 ${CONFIG.PHASES[mistake.phase.toUpperCase()].icon} ${CONFIG.PHASES[mistake.phase.toUpperCase()].name}</div>
+                    <div class="timeline-details">
+                        <strong style="color: #ff6b6b;">Error:</strong> ${mistake.what}<br>
+                        <strong style="color: #ffd700;">Consecuencia:</strong> ${mistake.consequence}
+                    </div>
+                `;
+                timeline.appendChild(item);
+            });
+        }
 
-            const hasErrors = result.errors.some(e => e.phase === decision.phase && e.detected);
-            if (hasErrors) item.classList.add('timeline-error');
-            else if (decision.impact.quality < 0) item.classList.add('timeline-warning');
-
-            item.innerHTML = `
-                <div class="timeline-phase">${CONFIG.PHASES[decision.phase.toUpperCase()].icon} ${CONFIG.PHASES[decision.phase.toUpperCase()].name}</div>
-                <div class="timeline-details">
-                    ${decision.decisionType}: ${decision.choice}<br>
-                    Costo: $${decision.impact.cost.toLocaleString()} | Tiempo: ${decision.impact.time} días
-                </div>
-            `;
-            timeline.appendChild(item);
-        });
-
-        // Lecciones
+        // Lecciones y consecuencias
         const lessons = document.getElementById('result-lessons');
-        lessons.innerHTML = `
-            <h3>${lesson.title}</h3>
-            <p class="lesson-text">${lesson.message}</p>
-        `;
+
+        if (result.score >= 80) {
+            lessons.innerHTML = `
+                <h3 style="color: #51cf66;">🎉 ¡PROYECTO EXITOSO!</h3>
+                <p class="lesson-text">
+                    Has completado el proyecto aplicando correctamente el modelo en cascada:<br><br>
+                    ✅ Planificación exhaustiva desde el inicio<br>
+                    ✅ Documentación completa en cada fase<br>
+                    ✅ Validación temprana con el cliente<br>
+                    ✅ Control de calidad riguroso<br><br>
+                    <strong>Resultado:</strong> ${analysis.consequences}
+                </p>
+            `;
+        } else {
+            lessons.innerHTML = `
+                <h3 style="color: #ffd700;">💡 CONSECUENCIAS DE TUS DECISIONES</h3>
+                <p class="lesson-text">
+                    ${analysis.consequences}<br><br>
+                    <strong style="color: #ff6b6b;">Lección clave del modelo en cascada:</strong><br>
+                    Los errores tempranos (requisitos y diseño) cuestan POCO al principio,<br>
+                    pero cuando se detectan en pruebas o producción, el costo se multiplica hasta 5x.<br><br>
+                    La rigidez de este modelo hace que retroceder sea extremadamente costoso.
+                </p>
+            `;
+        }
 
         this.resultPanel.classList.remove('hidden');
+
+        // Guardar resultado para WhatsApp
+        this.lastResult = result;
+        this.lastAnalysis = analysis;
+    }
+
+    sendScoreToWhatsApp() {
+        const result = this.lastResult;
+        const analysis = this.lastAnalysis;
+
+        // Pedir nombre del usuario
+        const userName = prompt('Por favor, ingresa tu nombre:');
+
+        // Si cancela o no ingresa nombre, no enviar
+        if (!userName || userName.trim() === '') {
+            return;
+        }
+
+        // Crear mensaje formateado
+        let message = `🎮 *PROYECTO EN CASCADA - RESULTADO*\n\n`;
+        message += `👤 *Estudiante:* ${userName.trim()}\n`;
+        message += `📅 *Fecha:* ${new Date().toLocaleDateString('es-ES')}\n`;
+        message += `━━━━━━━━━━━━━━━━━━━━\n`;
+        message += `📊 *PUNTUACIÓN: ${result.score}/100*\n`;
+        message += `${result.resultIcon} *${result.resultText}*\n`;
+        message += `━━━━━━━━━━━━━━━━━━━━\n\n`;
+
+        message += `📈 *MÉTRICAS FINALES*\n`;
+        message += `💰 Costo: $${result.metrics.cost.toLocaleString()} / $${result.metrics.budget.toLocaleString()}\n`;
+        message += `⏱ Tiempo: ${result.metrics.time} / ${result.metrics.targetTime} días\n`;
+        message += `⭐ Calidad: ${Math.round(result.metrics.quality)}%\n`;
+        message += `😊 Satisfacción: ${Math.round(result.metrics.satisfaction)}%\n\n`;
+
+        if (analysis.mistakes.length > 0) {
+            message += `❌ *ERRORES COMETIDOS*\n`;
+            analysis.mistakes.forEach((mistake, index) => {
+                message += `${index + 1}. ${CONFIG.PHASES[mistake.phase.toUpperCase()].name}: ${mistake.what}\n`;
+            });
+            message += `\n`;
+        }
+
+        message += `💡 *RESULTADO*\n`;
+        message += `${analysis.consequences}\n\n`;
+        message += `━━━━━━━━━━━━━━━━━━━━\n`;
+        message += `🎓 Juego educativo sobre Metodología en Cascada`;
+
+        // Codificar mensaje para URL
+        const encodedMessage = encodeURIComponent(message);
+
+        // Número de WhatsApp (sin + ni espacios)
+        const phoneNumber = '59175472634';
+
+        // Crear URL de WhatsApp
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+
+        // Abrir WhatsApp
+        window.open(whatsappUrl, '_blank');
     }
 
     restartGame() {

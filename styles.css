@@ -50,13 +50,68 @@ body {
 #game-container {
     margin-top: 80px;
     overflow-x: auto;
+    overflow-y: hidden;
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
+    width: 100%;
+    padding: 10px;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling en móviles */
+    position: relative;
+}
+
+#game-container::before {
+    content: '← Desliza para ver todas las fases →';
+    position: absolute;
+    top: 5px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 212, 255, 0.9);
+    color: white;
+    padding: 5px 15px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10;
+    display: none;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
 }
 
 #game-container canvas {
-    max-width: 100%;
-    height: auto !important;
+    display: block;
+    margin: 0 auto;
+    width: 1400px;
+    height: 600px;
+}
+
+@media (max-width: 1440px) {
+    #game-container canvas {
+        width: 1200px;
+        height: 600px;
+    }
+}
+
+@media (max-width: 1200px) {
+    #game-container canvas {
+        width: 1000px;
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+    #game-container::before {
+        display: block;
+    }
+
+    #game-container canvas {
+        width: 1400px;
+        height: 600px;
+        min-width: 1400px;
+    }
 }
 
 /* Paneles de decisión */
@@ -233,6 +288,25 @@ body {
     background: rgba(0, 212, 255, 0.2);
 }
 
+.btn-whatsapp {
+    background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-whatsapp:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+    background: linear-gradient(135deg, #2EE671 0%, #15A589 100%);
+}
+
+.btn-whatsapp:active {
+    transform: translateY(-1px);
+}
+
 /* Panel de resultados */
 .result-content {
     max-width: 1000px;
@@ -374,6 +448,25 @@ body {
     background: #0099cc;
 }
 
+/* Scrollbar para el contenedor del juego */
+#game-container::-webkit-scrollbar {
+    height: 8px;
+}
+
+#game-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+#game-container::-webkit-scrollbar-thumb {
+    background: #00d4ff;
+    border-radius: 5px;
+}
+
+#game-container::-webkit-scrollbar-thumb:hover {
+    background: #0099cc;
+}
+
 /* Responsive - Mobile */
 @media (max-width: 768px) {
     #hud {
@@ -400,19 +493,25 @@ body {
         font-size: 14px;
     }
 
+    #game-container {
+        margin-top: 120px;
+        padding: 5px;
+    }
+
     .panel-content {
         padding: 20px 15px;
         border-radius: 15px;
         border-width: 2px;
+        max-width: 95%;
     }
 
     .panel-content h2 {
-        font-size: 22px;
+        font-size: 20px;
         margin-bottom: 12px;
     }
 
     .panel-content p {
-        font-size: 14px;
+        font-size: 13px;
         margin-bottom: 15px;
     }
 
@@ -440,17 +539,36 @@ body {
     .option-meta {
         font-size: 12px;
         width: 100%;
-        justify-content: space-around;
+        justify-content: flex-start;
     }
 
     .btn {
-        padding: 10px 20px;
+        padding: 12px 24px;
         font-size: 14px;
         width: 100%;
+        max-width: 300px;
+    }
+
+    .panel-actions {
+        flex-direction: column;
+        align-items: center;
     }
 
     .result-icon {
         font-size: 80px;
+    }
+
+    .timeline-item {
+        padding: 12px;
+        font-size: 13px;
+    }
+
+    .timeline-phase {
+        font-size: 14px;
+    }
+
+    .lesson-text {
+        font-size: 15px;
     }
 }
 
@@ -465,8 +583,12 @@ body {
         padding: 5px;
     }
 
+    #game-container {
+        margin-top: 140px;
+    }
+
     .panel-content h2 {
-        font-size: 20px;
+        font-size: 18px;
     }
 
     .decision-group h3 {
@@ -479,6 +601,19 @@ body {
 
     .option-meta {
         font-size: 11px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 13px;
+    }
+
+    .result-icon {
+        font-size: 60px;
+    }
+
+    .lesson-text {
+        font-size: 14px;
     }
 }
 
